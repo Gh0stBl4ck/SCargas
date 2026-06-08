@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SM Cargas - Operações</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:260px;
+background:#0f172a;
+padding:25px;
+position:fixed;
+height:100vh;
+}
+
+.logo{
+font-size:2rem;
+font-weight:bold;
+margin-bottom:40px;
+}
+
+.logo span{
+color:#38bdf8;
+}
+
+.menu a{
+display:flex;
+align-items:center;
+gap:10px;
+padding:15px;
+color:white;
+text-decoration:none;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.menu a:hover{
+background:#1e293b;
+}
+
+.main{
+margin-left:260px;
+padding:40px;
+width:100%;
+}
+
+.card{
+background:#0f172a;
+padding:25px;
+border-radius:20px;
+margin-bottom:25px;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.progress{
+height:12px;
+background:#1e293b;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+margin-bottom:20px;
+}
+
+.progress-bar{
+height:100%;
+background:#38bdf8;
+width:0%;
+}
+
+input[type=text]{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#38bdf8;
+color:white;
+font-weight:bold;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+margin-top:10px;
+background:#1e293b;
+border-radius:10px;
+}
+
+.item-left{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.delete{
+background:#ef4444;
+}
+
+.hidden{
+display:none;
+}
+
+@media(max-width:900px){
+
+.sidebar{
+width:90px;
+}
+
+.menu span{
+display:none;
+}
+
+.main{
+margin-left:90px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+SM <span>Cargas</span>
+</div>
+
+<div class="menu">
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="agendamento.html">
+<i class="fa-solid fa-truck"></i>
+<span>Cargas</span>
+</a>
+
+<a href="monitoramento.html">
+<i class="fa-solid fa-map-location-dot"></i>
+<span>GPS</span>
+</a>
+
+<a href="checklist.html">
+<i class="fa-solid fa-list-check"></i>
+<span>Operações</span>
+</a>
+
+<a href="#" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span>Sair</span>
+</a>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<h1>Operações</h1>
+
+<br>
+
+<div id="formArea">
+
+<div class="card">
+
+<h2>Nova Tarefa</h2>
+
+<select id="setor" aria-label="Selecionar setor">
+<option value="Transporte">Transporte</option>
+<option value="Armazém">Armazém</option>
+<option value="Manutenção">Manutenção</option>
+<option value="Administrativo">Administrativo</option>
+</select>
+
+<input
+type="text"
+id="novaTarefa"
+placeholder="Digite a tarefa"
+aria-label="Nova tarefa"
+>
+
+<button type="button" onclick="adicionarTarefa()">
+Adicionar
+</button>
+
+</div>
+
+</div>
+
+<div id="conteudo"></div>
+
+</div>
+
+<script>
+
+const usuario =
+JSON.parse(localStorage.getItem("usuarioLogado"));
+
+if(!usuario){
+window.location.href="login.html";
+}
+
+if(usuario.cargo === "cliente"){
+document.getElementById("formArea").style.display = "none";
+}
+
+let tarefas =
+JSON.parse(localStorage.getItem("tarefas")) || [
+
+{
+setor:"Transporte",
+texto:"Conferir documentação da carga",
+concluida:false
+},
+
+{
+setor:"Transporte",
+texto:"Validar rota GPS",
+concluida:false
+},
+
+{
+setor:"Armazém",
+texto:"Atualizar estoque",
+concluida:false
+},
+
+{
+setor:"Manutenção",
+texto:"Revisar caminhão 12",
+concluida:false
+},
+
+{
+setor:"Administrativo",
+texto:"Emitir relatório diário",
+concluida:true
+}
+
+];
+
+function salvar(){
+
+localStorage.setItem(
+"tarefas",
+JSON.stringify(tarefas)
+);
+
+renderizar();
+
+}
+
+function adicionarTarefa(){
+
+const texto =
+document.getElementById("novaTarefa").value.trim();
+
+const setor =
+document.getElementById("setor").value;
+
+if(!texto){
+return;
+}
+
+tarefas.push({
+setor,
+texto,
+concluida:false
+});
+
+document.getElementById("novaTarefa").value="";
+
+salvar();
+
+}
+
+function concluir(index){
+
+if(usuario.cargo === "cliente"){
+return;
+}
+
+tarefas[index].concluida =
+!tarefas[index].concluida;
+
+salvar();
+
+}
+
+function excluir(index){
+
+if(usuario.cargo !== "admin"){
+return;
+}
+
+tarefas.splice(index,1);
+
+salvar();
+
+}
+
+function renderizar(){
+
+const setores = [
+"Transporte",
+"Armazém",
+"Manutenção",
+"Administrativo"
+];
+
+const conteudo =
+document.getElementById("conteudo");
+
+conteudo.innerHTML="";
+
+setores.forEach(setor=>{
+
+const tarefasSetor =
+tarefas.filter(t=>t.setor===setor);
+
+const total =
+tarefasSetor.length;
+
+const concluidas =
+tarefasSetor.filter(t=>t.concluida).length;
+
+const percentual =
+total > 0
+? (concluidas / total) * 100
+: 0;
+
+let html = `
+
+<div class="card">
+
+<h2>${setor}</h2>
+
+<p>
+${concluidas} de ${total}
+concluídas
+</p>
+
+<div class="progress">
+<div
+class="progress-bar"
+style="width:${percentual}%">
+</div>
+</div>
+
+`;
+
+tarefas.forEach((t,index)=>{
+
+if(t.setor===setor){
+
+html += `
+
+<div class="item">
+
+<div class="item-left">
+
+<input
+type="checkbox"
+${t.concluida ? "checked" : ""}
+${usuario.cargo==="cliente" ? "disabled" : ""}
+onclick="concluir(${index})"
+aria-label="Concluir tarefa"
+>
+
+<span>${t.texto}</span>
+
+</div>
+
+${
+usuario.cargo==="admin"
+?
+`<button type="button" class="delete" onclick="excluir(${index})">
+Excluir
+</button>`
+:
+""
+}
+
+</div>
+
+`;
+
+}
+
+});
+
+html += "</div>";
+
+conteudo.innerHTML += html;
+
+});
+
+}
+
+function logout(){
+
+localStorage.removeItem("usuarioLogado");
+
+window.location.href="login.html";
+
+}
+
+renderizar();
+
+</script>
+
+</body>
+</html>

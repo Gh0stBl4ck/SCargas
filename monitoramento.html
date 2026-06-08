@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SM Cargas - Monitoramento</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+padding:30px;
+}
+
+h1{
+margin-bottom:30px;
+}
+
+.relatorio{
+background:#0f172a;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.relatorio h2{
+margin-bottom:15px;
+color:#38bdf8;
+}
+
+.relatorio p{
+margin-bottom:8px;
+}
+
+.btn{
+margin-top:15px;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+.mapa{
+height:500px;
+margin-top:20px;
+display:none;
+border-radius:20px;
+overflow:hidden;
+}
+
+.status-pendente{
+color:#f59e0b;
+font-weight:bold;
+}
+
+.status-rota{
+color:#3b82f6;
+font-weight:bold;
+}
+
+.status-entregue{
+color:#22c55e;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Monitoramento de Cargas</h1>
+
+<div id="lista"></div>
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+<script src="monitoramento.js"></script>
+
+</body>
+</html>

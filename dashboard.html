@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM Cargas - Dashboard</title>
+
+<title>SM Cargas - Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:260px;
+background:#0f172a;
+padding:25px;
+position:fixed;
+height:100vh;
+border-right:1px solid #1e293b;
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+margin-bottom:40px;
+}
+
+.logo span{
+color:#38bdf8;
+}
+
+.menu a{
+display:flex;
+align-items:center;
+gap:12px;
+padding:15px;
+margin-bottom:10px;
+text-decoration:none;
+color:#cbd5e1;
+border-radius:12px;
+transition:.3s;
+}
+
+.menu a:hover{
+background:#1e293b;
+color:#38bdf8;
+}
+
+.main{
+margin-left:260px;
+width:100%;
+padding:40px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.user-box{
+background:#0f172a;
+padding:15px 20px;
+border-radius:15px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:#0f172a;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.card i{
+font-size:2rem;
+color:#38bdf8;
+}
+
+.card h2{
+margin-top:15px;
+font-size:2rem;
+}
+
+.card p{
+margin-top:5px;
+color:#94a3b8;
+}
+
+.grid{
+margin-top:30px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.box{
+background:#0f172a;
+padding:25px;
+border-radius:20px;
+}
+
+.box h3{
+margin-bottom:15px;
+}
+
+.box p{
+margin-bottom:10px;
+color:#cbd5e1;
+}
+
+.admin-tag{
+margin-top:20px;
+padding:12px;
+background:#1e293b;
+border-radius:12px;
+color:#38bdf8;
+text-align:center;
+}
+
+@media(max-width:900px){
+
+.sidebar{
+width:90px;
+}
+
+.main{
+margin-left:90px;
+}
+
+.menu span{
+display:none;
+}
+
+.logo{
+font-size:1.2rem;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+SM <span>Cargas</span>
+</div>
+
+<div class="menu">
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="agendamento.html">
+<i class="fa-solid fa-truck"></i>
+<span>Cargas</span>
+</a>
+
+<a href="monitoramento.html">
+<i class="fa-solid fa-map-location-dot"></i>
+<span>GPS</span>
+</a>
+
+<a href="checklist.html">
+<i class="fa-solid fa-list-check"></i>
+<span>Checklist</span>
+</a>
+
+<a href="usuarios.html" id="usuariosMenu">
+<i class="fa-solid fa-users"></i>
+<span>Usuários</span>
+</a>
+
+<a href="#" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span>Sair</span>
+</a>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+<h1>Painel de Controle</h1>
+<p>Gerenciamento Inteligente de Cargas</p>
+</div>
+
+<div class="user-box" id="usuarioNome">
+Usuário
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<i class="fa-solid fa-clock"></i>
+<h2 id="pendentes">0</h2>
+<p>Cargas Pendentes</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-truck-fast"></i>
+<h2 id="transito">0</h2>
+<p>Em Trânsito</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-circle-check"></i>
+<h2 id="entregues">0</h2>
+<p>Entregues</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-satellite-dish"></i>
+<h2>GPS</h2>
+<p>Monitoramento em Tempo Real</p>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="box">
+<h3>Atividades Recentes</h3>
+
+<p>✔ Sistema Online</p>
+<p>✔ Monitoramento GPS Ativo</p>
+<p>✔ Cargas Atualizadas</p>
+<p>✔ Checklist Operacional Disponível</p>
+
+</div>
+
+<div class="box">
+<h3>Status do Sistema</h3>
+
+<p>🚚 Rastreamento Operacional</p>
+<p>📦 Gestão de Cargas Ativa</p>
+<p>📋 Checklist Ativo</p>
+<p>🔐 Controle de Usuários Ativo</p>
+
+<div id="modoUsuario"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const usuario =
+JSON.parse(localStorage.getItem("usuarioLogado"));
+
+if(!usuario){
+window.location.href="login.html";
+}
+
+document.getElementById("usuarioNome").innerHTML =
+`👤 ${usuario.nome}`;
+
+const usuariosMenu =
+document.getElementById("usuariosMenu");
+
+if(usuario.tipo !== "admin"){
+
+usuariosMenu.style.display="none";
+
+document.getElementById("modoUsuario").innerHTML =
+'<div class="admin-tag">Modo Restrito</div>';
+
+}else{
+
+document.getElementById("modoUsuario").innerHTML =
+'<div class="admin-tag">Administrador</div>';
+
+}
+
+const agendamentos =
+JSON.parse(localStorage.getItem("agendamentos")) || [];
+
+let pendentes = 0;
+let transito = 0;
+let entregues = 0;
+
+agendamentos.forEach(a=>{
+
+const dias =
+Math.floor(
+(new Date() - new Date(a.data))
+/
+(1000*60*60*24)
+);
+
+if(dias < 3){
+pendentes++;
+}
+else if(dias < 15){
+transito++;
+}
+else{
+entregues++;
+}
+
+});
+
+document.getElementById("pendentes").textContent = pendentes;
+document.getElementById("transito").textContent = transito;
+document.getElementById("entregues").textContent = entregues;
+
+function logout(){
+
+localStorage.removeItem("usuarioLogado");
+
+window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>
+```

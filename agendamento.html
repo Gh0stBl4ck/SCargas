@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SM Cargas - Nova Carga</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:260px;
+background:#0f172a;
+padding:25px;
+position:fixed;
+height:100vh;
+border-right:1px solid #1e293b;
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+margin-bottom:40px;
+}
+
+.logo span{
+color:#38bdf8;
+}
+
+.menu a{
+display:flex;
+align-items:center;
+gap:12px;
+padding:15px;
+margin-bottom:10px;
+text-decoration:none;
+color:#cbd5e1;
+border-radius:12px;
+transition:.3s;
+}
+
+.menu a:hover{
+background:#1e293b;
+color:#38bdf8;
+}
+
+.main{
+margin-left:260px;
+width:100%;
+padding:40px;
+}
+
+.container{
+max-width:800px;
+background:#0f172a;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h1{
+margin-bottom:25px;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:500;
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#1e293b;
+color:white;
+font-size:15px;
+}
+
+input:focus,
+select:focus{
+outline:2px solid #38bdf8;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+@media(max-width:900px){
+
+.sidebar{
+width:90px;
+}
+
+.logo{
+font-size:1.2rem;
+}
+
+.menu span{
+display:none;
+}
+
+.main{
+margin-left:90px;
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+SM <span>Cargas</span>
+</div>
+
+<div class="menu">
+
+<a href="dashboard.html">
+🚀 <span>Dashboard</span>
+</a>
+
+<a href="agendamento.html">
+🚚 <span>Cargas</span>
+</a>
+
+<a href="monitoramento.html">
+📍 <span>GPS</span>
+</a>
+
+<a href="checklist.html">
+📋 <span>Operações</span>
+</a>
+
+<a href="#" onclick="logout()">
+🚪 <span>Sair</span>
+</a>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<h1>Cadastro de Nova Carga</h1>
+
+<form id="form">
+
+<div class="form-group">
+<label for="empresa">Empresa</label>
+<input
+type="text"
+id="empresa"
+required
+placeholder="Nome da empresa">
+</div>
+
+<div class="form-group">
+<label for="cidadeOrigem">Cidade de Origem</label>
+<input
+type="text"
+id="cidadeOrigem"
+required
+placeholder="Ex: Santos - SP">
+</div>
+
+<div class="form-group">
+<label for="cidade">Cidade de Destino</label>
+<input
+type="text"
+id="cidade"
+required
+placeholder="Ex: Campinas - SP">
+</div>
+
+<div class="form-group">
+<label for="data">Data</label>
+<input
+type="date"
+id="data"
+required>
+</div>
+
+<div class="form-group">
+<label for="hora">Hora</label>
+<input
+type="time"
+id="hora"
+required>
+</div>
+
+<div class="form-group">
+<label for="tipo">Tipo de Carga</label>
+
+<select id="tipo" required>
+
+<option value="">
+Selecione
+</option>
+
+<option value="Açúcar">
+Açúcar
+</option>
+
+<option value="Grãos">
+Grãos
+</option>
+
+<option value="Contêiner">
+Contêiner
+</option>
+
+<option value="Alimentos">
+Alimentos
+</option>
+
+<option value="Medicamentos">
+Medicamentos
+</option>
+
+<option value="Combustível">
+Combustível
+</option>
+
+<option value="Produtos Químicos">
+Produtos Químicos
+</option>
+
+<option value="Materiais de Construção">
+Materiais de Construção
+</option>
+
+<option value="Eletrônicos">
+Eletrônicos
+</option>
+
+<option value="Carga Refrigerada">
+Carga Refrigerada
+</option>
+
+<option value="Carga Perigosa">
+Carga Perigosa
+</option>
+
+<option value="Máquinas">
+Máquinas
+</option>
+
+<option value="Veículos">
+Veículos
+</option>
+
+<option value="Outros">
+Outros
+</option>
+
+</select>
+
+</div>
+
+<button type="submit">
+Cadastrar Carga
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const usuario =
+JSON.parse(localStorage.getItem("usuarioLogado"));
+
+if(!usuario){
+window.location.href = "login.html";
+}
+
+document
+.getElementById("form")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const empresa =
+document.getElementById("empresa").value;
+
+const cidadeOrigem =
+document.getElementById("cidadeOrigem").value;
+
+const cidade =
+document.getElementById("cidade").value;
+
+const data =
+document.getElementById("data").value;
+
+const hora =
+document.getElementById("hora").value;
+
+const tipo =
+document.getElementById("tipo").value;
+
+const agendamentos =
+JSON.parse(
+localStorage.getItem("agendamentos")
+) || [];
+
+agendamentos.push({
+
+empresa,
+cidadeOrigem,
+cidade,
+data,
+hora,
+tipo
+
+});
+
+localStorage.setItem(
+"agendamentos",
+JSON.stringify(agendamentos)
+);
+
+alert("Carga cadastrada com sucesso!");
+
+document.getElementById("form").reset();
+
+});
+
+function logout(){
+
+localStorage.removeItem("usuarioLogado");
+
+window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>

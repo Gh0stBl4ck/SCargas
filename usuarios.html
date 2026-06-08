@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Usuários - SM Cargas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+padding:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:#0f172a;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+h1{
+margin-bottom:25px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+background:#1e293b;
+border:none;
+border-radius:10px;
+color:white;
+}
+
+button{
+padding:12px 20px;
+background:#2563eb;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #1e293b;
+text-align:left;
+}
+
+th{
+color:#38bdf8;
+}
+
+.excluir{
+background:#dc2626;
+}
+
+.excluir:hover{
+background:#b91c1c;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Gerenciamento de Usuários</h1>
+
+<div class="card">
+
+<h2>Novo Usuário</h2>
+
+<input type="text" id="nome" placeholder="Nome">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="senha" placeholder="Senha">
+
+<div class="form-group">
+
+    <label for="tipo">Tipo de Usuário</label>
+    
+    <select id="tipo" name="tipo" required>
+    <option value="">Selecione</option>
+    <option value="funcionario">Funcionário</option>
+    <option value="cliente">Cliente</option>
+    <option value="admin">Administrador</option>
+    </select>
+    
+    </div>
+
+<button onclick="criarUsuario()">Criar Usuário</button>
+
+</div>
+
+<div class="card">
+
+<h2>Usuários Cadastrados</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Nome</th>
+<th>Email</th>
+<th>Tipo</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="listaUsuarios"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'))
+
+if(!usuarioLogado || usuarioLogado.tipo !== 'admin'){
+alert('Acesso permitido apenas para administradores')
+window.location.href='dashboard.html'
+}
+
+let usuarios = JSON.parse(localStorage.getItem('usuarios')) || []
+
+function renderizar(){
+
+const lista = document.getElementById('listaUsuarios')
+
+lista.innerHTML=''
+
+usuarios.forEach((u,index)=>{
+
+lista.innerHTML += `
+<tr>
+<td>${u.nome}</td>
+<td>${u.email}</td>
+<td>${u.tipo}</td>
+<td>
+<button class="excluir" onclick="excluir(${index})">
+Excluir
+</button>
+</td>
+</tr>
+`
+
+})
+
+}
+
+function criarUsuario(){
+
+const nome = document.getElementById('nome').value
+const email = document.getElementById('email').value
+const senha = document.getElementById('senha').value
+const tipo = document.getElementById('tipo').value
+
+if(!nome || !email || !senha){
+alert('Preencha todos os campos')
+return
+}
+
+usuarios.push({
+nome,
+email,
+senha,
+tipo
+})
+
+localStorage.setItem(
+'usuarios',
+JSON.stringify(usuarios)
+)
+
+renderizar()
+
+document.getElementById('nome').value=''
+document.getElementById('email').value=''
+document.getElementById('senha').value=''
+
+alert('Usuário criado com sucesso')
+}
+
+function excluir(index){
+
+if(confirm('Deseja excluir este usuário?')){
+
+usuarios.splice(index,1)
+
+localStorage.setItem(
+'usuarios',
+JSON.stringify(usuarios)
+)
+
+renderizar()
+
+}
+
+}
+
+renderizar()
+
+</script>
+
+</body>
+</html>

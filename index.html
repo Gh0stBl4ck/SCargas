@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SM Cargas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .hero{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      min-height:100vh;
+      text-align:center;
+      padding:20px;
+      background:
+      radial-gradient(circle at top,#1e3a8a 0%,#0f172a 60%);
+    }
+
+    .logo{
+      width:120px;
+      margin-bottom:20px;
+      filter:drop-shadow(0 0 15px #38bdf8);
+    }
+
+    h1{
+      font-size:4rem;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    h1 span{
+      color:#38bdf8;
+    }
+
+    p{
+      max-width:700px;
+      line-height:1.8;
+      color:#cbd5e1;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      background:#2563eb;
+      border:none;
+      padding:16px 35px;
+      color:white;
+      border-radius:14px;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(56,189,248,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:#38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <img src="img1.jpg" alt="Logo SM Cargas" class="logo">
+
+    <h1>SM <span>Cargas</span></h1>
+
+    <p>
+      Plataforma inteligente de gestão logística com monitoramento GPS em tempo real,
+      controle operacional, dashboard moderno e gerenciamento completo de cargas.
+    </p>
+
+    <button class="btn" onclick="entrar()">
+      Entrar no Sistema
+    </button>
+  </section>
+
+  <script>
+    function entrar(){
+      window.location.href = 'login.html'
+    }
+  </script>
+
+</body>
+</html>
